@@ -8,4 +8,6 @@ Our design logic is almost exclusively found in the top level tapper.v file. We 
 
 Overall this project, successfully implemented a simple version of the retro arcade game tapper. Using the driver provided by Dr. Jamieson and writing many lines of game logic in the top level file we were successful in making a four lane enemy approaching style game with increasing difficulty and score tracking.
 
+A demo of this project working can be found via this link: https://youtu.be/C3OXLnhf5mI?feature=shared
+
 Credit to Dr. Jamieson for his VGA driver and all driver associated modules.
