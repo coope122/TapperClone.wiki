@@ -1,7 +1,7 @@
 Welcome to the TapperClone wiki!
 
 ***
-***
+
 
 
 This project involved creating a simple tapper inspired videogame using a VGA output on a DE1-SoC FPGA board. Problems needed to tackle included game logic, understanding vga output from instantiated mif files, and game piece interactions.
