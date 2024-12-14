@@ -16,7 +16,11 @@ Our file inputs the FPGA clock, keys, VGA controls, Seven segment displays, and 
 ### Game Piece Logic
 This always block control the reset and initialization of all registers and game pieces. Players, customers, and cups are all updated using their own update cycles here. The player movement is controlled by a FSM moving them to different rows which are just y value parameters. Cups are thrown with Key[1] which starts decrementing the cup x register value in each row, causing them to move until the coliid with the X value of a customer, which has been incrementing their x value since the start of the game. After the collision both cup and register are moved back to their starting positions and the games score is incremented. When customer reaches the end of a row the wire game_over goes high to be used in the games state FSM.
 ### VGA Drawing
-The VGA drawing is simiple
+The VGA drawing using a MIF file for the background. Game pieces are then drawn overtop of it when in the correct game state. Using the x and y coordinates of the game piece registers we draw a block of pixels around those coordinates with brown for the player and cups, and green for the customers. The game start screen can be presented in the correct state by writing out the words pixel by pixel and allowing everything else to be black.
+###Game States
+There are 4 main game states, the start game state, level one, two, and three. The start game state appears at the beginning of the game and in-between each level. The state changes based on the players score, each time the player scores 12 additional points the game state changes levels. Increasing the difficulty by increasing the customers speed.
+###Randomizer
+This block constantly overflows a register to be used for pseudorandom game logic, mainly the customers speed. This register is periodically modulated by a number and then the remainder is checked to see if a customer should increase its x position and "move". 
 
 ## Summary
 Overall this project, successfully implemented a simple version of the retro arcade game tapper. Using the driver provided by Dr. Jamieson and writing many lines of game logic in the top level file we were successful in making a four lane enemy approaching style game with increasing difficulty and score tracking.
