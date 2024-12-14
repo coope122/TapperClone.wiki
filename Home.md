@@ -25,7 +25,7 @@ Cups are thrown using Key[1], which decrements the cup’s x-register value in e
 The VGA module draws a background using a .mif file. Game pieces are drawn on top of the background in the correct game state. Using the x and y coordinates of game piece registers, blocks of pixels are drawn around those coordinates: brown for the player and cups, and green for the customers. The start screen is displayed by writing text pixel-by-pixel, with the rest of the screen black.
 
 ### Game States
-There are four main game states: the start game state, level one, level two, and level three. The start game state appears at the beginning of the game and between levels. The game state changes based on the player’s score. Each time the player scores 12 additional points, the level increases, and the difficulty increases by speeding up the customers.
+There are four main game states: the start game state, level one, level two, and level three. The start game state appears at the beginning of the game and between levels. The game state changes based on the player’s score. Each time the player scores 12 additional points, the level increases, and the difficulty increases by speeding up the customers. A win state is reached when a players total score reaches 36, in which case a green screen appears, and a game loss state occurs when a players fails to stop a customer, in which case a red screen appears.
 
 ### Randomizer
 This block constantly overflows a register, which is used for pseudorandom game logic, primarily to determine customer speed. The register is periodically modulated, and the remainder is checked to decide whether a customer should increment its x position and "move."
