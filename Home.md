@@ -1,32 +1,40 @@
-# Welcome to the TapperClone wiki!
-
-
-
-## High Level Description
-This project involved creating a simple tapper inspired videogame using a VGA output on a DE1-SoC FPGA board. Problems needed to tackle included game logic, understanding vga output from instantiated mif files, and game piece interactions.
+# Welcome to the TapperClone Wiki!
+## High-Level Description
+This project involved creating a simple Tapper-inspired video game using VGA output on a DE1-SoC FPGA board. Challenges included tackling game logic, understanding VGA output from instantiated .mif files, and managing game piece interactions.
 
 ## Relevant Background Information
-This project was a final exam given in ECE 287 by Dr. Peter Jamieson. We were given code created by Dr. Jamieson that was used to draw a rick roll image from a mif file using VGA. We then decided to work from this code to present a background image for out game, and then draw additional game pieces using the VGA driver.
+This project was a final exam in ECE 287, taught by Dr. Peter Jamieson. We were provided with code created by Dr. Jamieson, which displayed a Rick Roll image from a .mif file using VGA. We extended this code to present a background image for our game and added game pieces using the VGA driver.
 
 ## Design Description
 ### Overview
-Our game logic and VGA writing is found exclusively in the tapper.v file. While not modular in Verilog it is organized by function. The top of the file contains most of the instantiations of inputs, outputs, registers, parameters and wires. As well as the instantiation of our other modules for VGA and debounced switches. The always block from lines 168-465 controls the game pieces and game piece logic. The block from lines 469-612 controls the display logic for the background and game pieces. The block from lines 628-696 is used for game state logic. Lastly at the bottom of the file is a constantly overflowing register for pseudorandom functions. 
-### Instantiations and initializations
-Our file inputs the FPGA clock, keys, VGA controls, Seven segment displays, and LEDs.  Keys are used to control the movement of the player, as well as throwing cups/progressing game states. Switch[0] is used as our reset, and the seven segment displays are used to show the players score. The VGA module is instantiated and wires are passed through. Registers used for the x and y locations of game pieces on the screen and parameters for game logic are created here as well.
+Our game logic and VGA writing are found exclusively in the tapper.v file. While the design is not modular in Verilog, it is organized by function. The top of the file contains the instantiation of inputs, outputs, registers, parameters, and wires, as well as the instantiation of other modules for VGA and debounced switches.
+
+The always block from lines 168–465 controls the game pieces and their logic.
+The block from lines 469–612 manages the display logic for the background and game pieces.
+The block from lines 628–696 handles game state logic.
+Lastly, a constantly overflowing register for pseudorandom functions is located at the bottom of the file.
+Instantiations and Initializations
+The file inputs the FPGA clock, keys, VGA controls, seven-segment displays, and LEDs. Keys are used to control the player’s movement and actions, such as throwing cups or progressing game states. Switch[0] serves as the reset, and the seven-segment displays show the player's score. The VGA module is instantiated, with wires passed through to it. Registers for the x and y locations of game pieces on the screen, as well as parameters for game logic, are created here.
+
 ### Game Piece Logic
-This always block control the reset and initialization of all registers and game pieces. Players, customers, and cups are all updated using their own update cycles here. The player movement is controlled by a FSM moving them to different rows which are just y value parameters. Cups are thrown with Key[1] which starts decrementing the cup x register value in each row, causing them to move until the coliid with the X value of a customer, which has been incrementing their x value since the start of the game. After the collision both cup and register are moved back to their starting positions and the games score is incremented. When customer reaches the end of a row the wire game_over goes high to be used in the games state FSM.
+This always block controls the reset and initialization of all registers and game pieces. Players, customers, and cups are updated using their own update cycles. Player movement is controlled by a finite state machine (FSM), moving the player to different rows represented by y-value parameters.
+
+Cups are thrown using Key[1], which decrements the cup’s x-register value in each row, causing them to move until they collide with the x-value of a customer. Customer x-values increment continuously from the start of the game. Upon collision, both the cup and customer are returned to their starting positions, and the game score is incremented. If a customer reaches the end of a row, the game_over wire goes high and is used in the game state FSM.
+
 ### VGA Drawing
-The VGA drawing using a MIF file for the background. Game pieces are then drawn overtop of it when in the correct game state. Using the x and y coordinates of the game piece registers we draw a block of pixels around those coordinates with brown for the player and cups, and green for the customers. The game start screen can be presented in the correct state by writing out the words pixel by pixel and allowing everything else to be black.
-###Game States
-There are 4 main game states, the start game state, level one, two, and three. The start game state appears at the beginning of the game and in-between each level. The state changes based on the players score, each time the player scores 12 additional points the game state changes levels. Increasing the difficulty by increasing the customers speed.
-###Randomizer
-This block constantly overflows a register to be used for pseudorandom game logic, mainly the customers speed. This register is periodically modulated by a number and then the remainder is checked to see if a customer should increase its x position and "move". 
+The VGA module draws a background using a .mif file. Game pieces are drawn on top of the background in the correct game state. Using the x and y coordinates of game piece registers, blocks of pixels are drawn around those coordinates: brown for the player and cups, and green for the customers. The start screen is displayed by writing text pixel-by-pixel, with the rest of the screen black.
+
+### Game States
+There are four main game states: the start game state, level one, level two, and level three. The start game state appears at the beginning of the game and between levels. The game state changes based on the player’s score. Each time the player scores 12 additional points, the level increases, and the difficulty increases by speeding up the customers.
+
+### Randomizer
+This block constantly overflows a register, which is used for pseudorandom game logic, primarily to determine customer speed. The register is periodically modulated, and the remainder is checked to decide whether a customer should increment its x position and "move."
 
 ## Summary
-Overall this project, successfully implemented a simple version of the retro arcade game tapper. Using the driver provided by Dr. Jamieson and writing many lines of game logic in the top level file we were successful in making a four lane enemy approaching style game with increasing difficulty and score tracking.
+This project successfully implemented a simple version of the retro arcade game Tapper. By leveraging the VGA driver provided by Dr. Jamieson and writing extensive game logic in the top-level file, we created a four-lane, enemy-approaching-style game with increasing difficulty and score tracking.
 
 ## Demo
-A demo of this project working can be found via this link: https://youtu.be/C3OXLnhf5mI?feature=shared
+A demo of this project can be found via this link: https://youtu.be/C3OXLnhf5mI?feature=shared
 
 ## Credits
-Credit to Dr. Jamieson for his VGA driver and all driver associated modules.
+Credit goes to Dr. Jamieson for his VGA driver and associated modules.
