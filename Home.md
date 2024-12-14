@@ -9,11 +9,11 @@ This project was a final exam in ECE 287, taught by Dr. Peter Jamieson. We were 
 ### Overview
 Our game logic and VGA writing are found exclusively in the tapper.v file. While the design is not modular in Verilog, it is organized by function. The top of the file contains the instantiation of inputs, outputs, registers, parameters, and wires, as well as the instantiation of other modules for VGA and debounced switches.
 
-The always block from lines 168–465 controls the game pieces and their logic.
-The block from lines 469–612 manages the display logic for the background and game pieces.
-The block from lines 628–696 handles game state logic.
-Lastly, a constantly overflowing register for pseudorandom functions is located at the bottom of the file.
-Instantiations and Initializations
+* The always block from lines 168–465 controls the game pieces and their logic.
+* The block from lines 469–612 manages the display logic for the background and game pieces.
+* The block from lines 628–696 handles game state logic.
+* Lastly, a constantly overflowing register for pseudorandom functions is located at the bottom of the file.
+### Instantiations and Initializations
 The file inputs the FPGA clock, keys, VGA controls, seven-segment displays, and LEDs. Keys are used to control the player’s movement and actions, such as throwing cups or progressing game states. Switch[0] serves as the reset, and the seven-segment displays show the player's score. The VGA module is instantiated, with wires passed through to it. Registers for the x and y locations of game pieces on the screen, as well as parameters for game logic, are created here.
 
 ### Game Piece Logic
